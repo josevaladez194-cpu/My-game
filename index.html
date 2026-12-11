@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b13">
+  <title>My Game — Arcade</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="My Game home"><span class="brand-mark">M</span> MY GAME</a>
+    <nav><a href="#library">Game library</a><a href="#settings">Settings</a></nav>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">☼</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE MINI ARCADE</p>
+        <h1>Take a quick<br><span>game break.</span></h1>
+        <p class="hero-text">Fast-loading games, simple controls, and no downloads required.</p>
+        <a class="primary-btn" href="#library">Explore games <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="game-tile">✦<small>PLAY</small></div>
+        <div class="float-chip chip-one">ARCADE</div><div class="float-chip chip-two">PUZZLE</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Site features">
+      <div><strong>03</strong><span>Mini games</span></div>
+      <div><strong>0</strong><span>Downloads</span></div>
+      <div><strong>FAST</strong><span>Lightweight</span></div>
+    </section>
+
+    <section id="library" class="library">
+      <div class="section-heading">
+        <div><p class="eyebrow">PICK YOUR NEXT GAME</p><h2>Game library</h2></div>
+        <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search games..." autocomplete="off"></label>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="All">All games</button>
+        <button class="filter" data-filter="Arcade">Arcade</button>
+        <button class="filter" data-filter="Puzzle">Puzzle</button>
+      </div>
+      <div id="gameGrid" class="game-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="playArea" class="play-area hidden">
+      <div class="play-heading"><div><p class="eyebrow">NOW PLAYING</p><h2 id="gameTitle">Game</h2></div><button id="closeGame" class="secondary-btn">← Back to library</button></div>
+      <div class="game-shell">
+        <div id="gameMount"></div>
+        <div class="game-tools"><span id="gameHelp">Choose a game to begin.</span><button id="fullscreenBtn" class="secondary-btn">⛶ Fullscreen</button></div>
+      </div>
+    </section>
+
+    <section id="settings" class="settings">
+      <div><p class="eyebrow">MAKE IT YOURS</p><h2>Settings</h2><p class="muted">Your preferences are saved in this browser.</p></div>
+      <div class="setting-row"><div><strong>Sound effects</strong><p class="muted">Enable simple game sounds where supported.</p></div><label class="switch"><input id="soundSetting" type="checkbox"><span></span></label></div>
+      <div class="setting-row"><div><strong>Reduced motion</strong><p class="muted">Use fewer animated interface effects.</p></div><label class="switch"><input id="motionSetting" type="checkbox"><span></span></label></div>
+      <p class="note">This site does not provide a proxy or bypass network controls. External sites remain subject to the network's rules.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="/"><span class="brand-mark">M</span> MY GAME</a><span>Made for quick, lightweight fun.</span></footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
